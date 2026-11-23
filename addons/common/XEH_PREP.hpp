@@ -133,6 +133,7 @@ PREP(isEOD);
 PREP(isInBuilding);
 PREP(isMedic);
 PREP(isModLoaded);
+PREP(isNearTrainingBoost);
 PREP(isPlayer);
 PREP(isSwimming);
 PREP(lightIntensityFromObject);

@@ -24,7 +24,7 @@ private _class = _unit getVariable [QEGVAR(medical,medicClass), parseNumber (_un
 if (_class >= _medicN) exitWith {true};
 if (!GVAR(locationsBoostTraining)) exitWith {false};
 
-if (IN_MED_VEHICLE(_unit) || {IN_MED_FACILITY(_unit)}) then {
+if (IN_MED_VEHICLE(_unit) || {IN_MED_FACILITY(_unit)} || {[_unit, QEGVAR(medical,boostsTraining)] call EFUNC(common,isNearTrainingBoost)}) then {
     _class = _class + 1; // Boost medical training by one: untrained becomes medic, medic becomes doctor
 };
 

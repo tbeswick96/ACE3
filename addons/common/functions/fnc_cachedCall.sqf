@@ -20,7 +20,7 @@
  * Public: No
  */
 
-params ["_params", "_function", "_namespace", "_uid", "_duration", "_events"];
+params ["_params", "_function", "_namespace", "_uid", "_duration", ["_events", []]];
 
 if ((_namespace getVariable [_uid, [-99999]]) select 0 < diag_tickTime) then {
     if (!isNil "_events" && {

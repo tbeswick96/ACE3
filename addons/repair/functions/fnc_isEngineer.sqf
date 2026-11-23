@@ -28,7 +28,7 @@ TRACE_3("isEngineer",_unit,_engineerN,_class);
 if (_class >= _engineerN) exitWith {true};
 if (!GVAR(locationsBoostTraining)) exitWith {false};
 
-if ([_unit] call FUNC(isInRepairFacility) || {[_unit] call FUNC(isNearRepairVehicle)}) then {
+if ([_unit] call FUNC(isInRepairFacility) || {[_unit] call FUNC(isNearRepairVehicle)} || {[_unit, QGVAR(boostsTraining)] call EFUNC(common,isNearTrainingBoost)}) then {
     _class = _class + 1; // Boost engineer training by one: untrained becomes engineer, engineer becomes advanced engineer
 };
 
