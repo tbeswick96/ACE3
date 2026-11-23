@@ -2,7 +2,7 @@
 /*
  * Author: Tim Beswick
  * Points the spectator camera at an ally the same way a Modern ATAK live cam does:
- * camera on the chest, looking forward with the body. Works without a camera item.
+ * camera on the left chest strap, clear of the rifle, looking forward with the body. Works without a camera item.
  * Creates the camera on first use.
  *
  * Arguments:
@@ -28,7 +28,7 @@ if (isNull GVAR(spectatorCam)) then {
 GVAR(spectatorSelectedAlly) = _ally;
 GVAR(spectatorCam) camSetFov 0.75;
 GVAR(spectatorCam) camCommit 0;
-GVAR(spectatorCam) attachTo [_ally, [0, 0.22, 0.05], "spine3", true];
+GVAR(spectatorCam) attachTo [_ally, [-0.17, 0.32, 0.12], "spine3", false];
 GVAR(spectatorCam) setVectorDirAndUp [[0, 1, 0], [0, 0, 1]];
 
 private _visionMode = [0, currentVisionMode _ally] select (GVAR(spectatorNVGMode) == 1);
