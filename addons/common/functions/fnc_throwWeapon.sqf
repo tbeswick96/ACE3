@@ -26,7 +26,8 @@ params ["_unit"];
 private _weapon = currentWeapon _unit;
 if (!isNull objectParent _unit || _weapon isEqualTo "") exitWith {objNull};
 
-private _data = weaponsItems _unit select {_x select 0 == _weapon} select 0;
+private _data = weaponsItems _unit select {_x select 0 == _weapon} param [0, []];
+if (_data isEqualTo []) exitWith {objNull};
 
 private _holder = createVehicle ["WeaponHolderSimulated", [0, 0, 0], [], 0, "CAN_COLLIDE"];
 _holder addWeaponWithAttachmentsCargoGlobal [_data, 1];
