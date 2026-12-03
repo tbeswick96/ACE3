@@ -36,12 +36,22 @@ if (XGVAR(log)) then {
     INFO_2("Present HCs: %1 - Full Rebalance: %2",GVAR(headlessClients),_force);
 };
 
-// Enable round-robin load balancing if more than one HC is present
-private _loadBalance = _countHC > 1;
-private _currentIndexHC = 0;
-
 // Get IDs
 private _idsHC = _HCs apply {owner _x};
+
+// Count the units each HC already holds, so every group goes to the least loaded HC
+// A full rebalance moves every group again, so it starts from zero
+private _unitsHC = _idsHC apply {0};
+
+if (!_force) then {
+    {
+        private _indexHC = _idsHC find (groupOwner _x);
+
+        if (_indexHC != -1) then {
+            _unitsHC set [_indexHC, (_unitsHC select _indexHC) + count units _x];
+        };
+    } forEach allGroups;
+};
 
 // Prepare statistics
 private _numTransferred = [];
@@ -96,7 +106,8 @@ _numTransferred resize [_countHC, 0];
         continue;
     };
 
-    // Round robin between HCs if load balance enabled, else pass all to one HC
+    // Pass the group to the HC with the fewest units
+    private _currentIndexHC = _unitsHC find (selectMin _unitsHC);
     private _previousOwner = groupOwner _x;
     private _HC = _HCs select _currentIndexHC;
     private _idHC = _idsHC select _currentIndexHC;
@@ -113,16 +124,10 @@ _numTransferred resize [_countHC, 0];
 
         if (_transferred) then {
             _numTransferred set [_currentIndexHC, (_numTransferred select _currentIndexHC) + 1];
+            _unitsHC set [_currentIndexHC, (_unitsHC select _currentIndexHC) + count _units];
         };
-    };
-
-    // Find the next valid HC if more than one HC is present
-    if (_loadBalance) then {
-        if (_currentIndexHC < _countHC - 1) then {
-            _currentIndexHC = _currentIndexHC + 1;
-        } else {
-            _currentIndexHC = 0;
-        };
+    } else {
+        _unitsHC set [_currentIndexHC, (_unitsHC select _currentIndexHC) + count _units];
     };
 } forEach allGroups;
 
