@@ -1,4 +1,4 @@
-# CLAUDE.md — ACE3 (UKSF fork)
+# AGENTS.md — ACE3 (UKSF fork)
 
 Advanced Combat Environment 3 — Arma 3 realism overhaul (medical, ballistics, interaction, missile guidance). **UKSF fork of acemod/ACE3, upstream-tracking.** Part of the UKSF modpack stack. Prefix `ace`, mainprefix `z` → `\z\ace\addons\<component>\`. Currently ACE3 3.19.0.
 
