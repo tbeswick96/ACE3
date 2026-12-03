@@ -118,7 +118,7 @@ _numTransferred resize [_countHC, 0];
 
     // Find the next valid HC if more than one HC is present
     if (_loadBalance) then {
-        if (_currentIndexHC < _countHC) then {
+        if (_currentIndexHC < _countHC - 1) then {
             _currentIndexHC = _currentIndexHC + 1;
         } else {
             _currentIndexHC = 0;
