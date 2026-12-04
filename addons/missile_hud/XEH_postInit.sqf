@@ -25,6 +25,15 @@ if (hasInterface) then {
             };
         }] call CBA_fnc_addEventHandler;
 
+        // Re-evaluate when a pylon of the occupied aircraft changes, as its seat may have gained or lost a guided magazine
+        [QEGVAR(pylons,setPylonLoadOutEvent), {
+            params ["_aircraft"];
+            ACE_controlledUAV params ["_uav", "_seatAI"];
+            private _unit = [ace_player, _seatAI] select (_aircraft isEqualTo _uav && {!isNull _seatAI});
+            if (_aircraft isNotEqualTo vehicle _unit) exitWith {};
+            [LINKFUNC(showVehicleHud), [_unit]] call CBA_fnc_execNextFrame;
+        }] call CBA_fnc_addEventHandler;
+
         [] call FUNC(registerDefaultHud);
     }] call CBA_fnc_addEventHandler;
 };
