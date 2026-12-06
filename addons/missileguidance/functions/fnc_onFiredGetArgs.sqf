@@ -11,6 +11,7 @@
  * 4: Ammo <STRING>
  * 5: Magazine (not used) <STRING>
  * 6: Projectile <OBJECT>
+ * 7: Gunner, decides player or AI targeting; objNull uses the shooter <OBJECT> (default: objNull)
  *
  * Return Value:
  * Guidance Arg Array <ARRAY>
@@ -21,7 +22,8 @@
  * Public: No
  */
 
-params ["_shooter", "_weapon", "", "_mode", "_ammo", "", "_projectile"];
+params ["_shooter", "_weapon", "", "_mode", "_ammo", "", "_projectile", ["_gunner", objNull]];
+if (isNull _gunner) then { _gunner = _shooter; };
 
 // MissileGuidance is enabled for this shot
 TRACE_4("enabled",_shooter,_ammo,_projectile,typeOf _shooter);
@@ -77,13 +79,10 @@ if (isNil "_navigationType" || _navigationType isEqualTo "") then {
 
 // If we didn't get a target, try to fall back on tab locking
 if (isNil "_target") then {
-    if (!isPlayer _shooter) then {
+    if (!isPlayer _gunner) then {
         // This was an AI shot, lets still guide it on the AI target
         private _shooterVehicle = vehicle _shooter;
         private _vanillaTarget = _shooter getVariable [QGVAR(vanilla_target), nil];
-        // IncomingMissile EH writes vanilla_target on the vehicle, but Fired EH's
-        // _shooter is the pilot unit — fall back to the vehicle's var, then to
-        // engine-side target queries on projectile / shooter vehicle.
         if (isNil "_vanillaTarget" || {isNull _vanillaTarget}) then {
             _vanillaTarget = _shooterVehicle getVariable [QGVAR(vanilla_target), objNull];
         };

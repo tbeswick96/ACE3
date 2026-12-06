@@ -11,6 +11,7 @@
  * 4: Ammo <STRING>
  * 5: Magazine (not used) <STRING>
  * 6: Projectile <OBJECT>
+ * 7: Gunner, decides player or AI guidance; objNull uses the shooter <OBJECT> (default: objNull)
  *
  * Return Value:
  * None
@@ -21,7 +22,8 @@
  * Public: No
  */
 
-params ["_shooter", "", "", "", "_ammo", "", "_projectile"];
+params ["_shooter", "", "", "", "_ammo", "", "_projectile", ["_gunner", objNull]];
+if (isNull _gunner) then { _gunner = _shooter; };
 
 private _configAmmo = configFile >> "CfgAmmo" >> _ammo;
 
@@ -32,7 +34,7 @@ if ((getNumber (_configAmmo >> QUOTE(ADDON) >> "enabled")) != 1) exitWith {};
 if (GVAR(enabled) < 1 || {!local _projectile} ) exitWith {};
 
 // Bail if shooter isn't player AND system not enabled for AI:
-if ( !isPlayer _shooter && { GVAR(enabled) < 2 } ) exitWith {};
+if ( !isPlayer _gunner && { GVAR(enabled) < 2 } ) exitWith {};
 
 // Verify ammo has explicity added guidance config (ignore inheritances)
 private _configs = QUOTE(configName _x == QUOTE(QUOTE(ADDON))) configClasses _configAmmo;
@@ -52,7 +54,7 @@ if (_isTrackedAAM) then {
     // truth. _args[1][1][0] == _target per the layout comment in onFiredGetArgs.
     private _target = _args select 1 select 1 select 0;
     private _shooterVehicle = vehicle _shooter;
-    private _shooterName = if (isPlayer _shooter) then { name _shooter } else { typeOf _shooter };
+    private _shooterName = if (isPlayer _gunner) then { name _gunner } else { typeOf _shooter };
     private _targetType = if (isNull _target) then { "" } else { typeOf _target };
     private _range = if (isNull _target) then { -1 } else { _shooterVehicle distance _target };
     private _fireTime = CBA_missionTime;
