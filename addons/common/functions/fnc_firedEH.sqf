@@ -51,6 +51,11 @@ if (_unit isKindOf "CAManBase") then {
             _turret = _x;
         };
     } forEach allTurrets [_unit, true];
+    // allTurrets skips the driver seat, so check driver weapons such as a jet gun
+    if (isNull _gunner && {_weapon in (_unit weaponsTurret [-1])}) then {
+        _gunner = driver _unit;
+        _turret = [-1];
+    };
     // Ensure that at least the pilot is returned if there is no gunner
     if (isManualFire _unit && {isNull _gunner}) then {
         _gunner = effectiveCommander _unit;
