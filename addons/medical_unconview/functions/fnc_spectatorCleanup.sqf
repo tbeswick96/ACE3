@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Tim Beswick
- * Detaches and deletes the spectator camera.
+ * Detaches and deletes spectator camera + target dummy.
  *
  * Arguments:
  * None
@@ -21,5 +21,10 @@ if (!isNull GVAR(spectatorCam)) then {
     camDestroy GVAR(spectatorCam);
 };
 
+if (!isNull GVAR(spectatorTarget)) then {
+    deleteVehicle GVAR(spectatorTarget);
+};
+
 GVAR(spectatorCam) = objNull;
+GVAR(spectatorTarget) = objNull;
 GVAR(spectatorSelectedAlly) = objNull;
